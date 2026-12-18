@@ -208,6 +208,22 @@
     gap: 12px;
     font-size: 14px;
   }
+  .settings-link {
+    display: block;
+    margin-top: 10px;
+    padding: 9px 12px;
+    text-align: center;
+    border: 1px solid #8B3A2F;
+    border-radius: 8px;
+    background: #e2d9c4;
+    color: #8B3A2F;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+  }
+  .settings-link:hover { background: #8B3A2F; color: #EDE6D6; }
   #searchWrap {
     position: relative;
     width: 400px;
@@ -363,6 +379,7 @@
         <div id="eggKnob" style="width:18px; height:18px; border-radius:50%; background:#EDE6D6; position:absolute; top:2px; left:3px; transition:left .25s cubic-bezier(.4,0,.2,1);"></div>
       </div>
     </div>
+    <a class="settings-link" id="authorBtn" href="https://t.me/pankovizm" target="_blank" rel="noopener noreferrer">Автор компаса</a>
   </div>
 </div>
 
@@ -693,11 +710,24 @@
     fr_hist: 'linear-gradient(90deg, #0055a4 33.3%, #fff 33.3% 66.6%, #ef4135 66.6%)',
     us:      'linear-gradient(#3c3b6e,#3c3b6e) 0 0 / 45% 54% no-repeat, repeating-linear-gradient(#b22234 0 7.69%, #fff 7.69% 15.38%)'
   };
+  var IDEO_GROUPS = [
+    {id:"g1", label:"Антигосударственники", members:["Анархо-капитализм", "Минархизм", "Анархо-эгоизм", "Национал-анархизм", "Анархо-коммунизм", "Либертарный социализм", "Анархо-синдикализм"]},
+    {id:"g2", label:"Социал-реформисты", members:["Социал-демократия", "Эко-демократия", "Прогрессивный либерализм", "Демократический социализм", "Эко-социализм", "Прогрессивизм", "Меньшевизм"]},
+    {id:"g3", label:"Национал-революционеры", members:["Фашизм", "Национал-синдикализм", "Национал-большевизм", "Гитлеризм", "Фалангизм", "Идентитаризм"]},
+    {id:"g4", label:"Охранители", members:["Классический консерватизм", "Национал-консерватизм", "Неоконсерватизм", "Национал-демократия", "Либеральный консерватизм", "Красный консерватизм", "Христианский консерватизм"]},
+    {id:"g5", label:"Социал-революционеры", members:["Маоизм", "Марксизм", "Сталинизм", "Титоизм", "Троцкизм", "Рыночный социализм", "Еврокоммунизм", "Утопический социализм", "Синдикализм", "Австромарксизм"]},
+    {id:"g6", label:"Либеральные центристы", members:["Ордолиберализм", "Неолиберализм", "Центризм", "Социал-либерализм", "Консервативный либерализм", "Классический либерализм", "Национал-либерализм", "Синий торизм"]},
+    {id:"g7", label:"Синтезисты", members:["Христианская демократия", "Социал-консерватизм", "Красный торизм", "Прогрессивный консерватизм", "Социал-национализм", "Национал-прогрессивизм", "Солидаризм", "Мадзинизм"]},
+    {id:"g8", label:"Традиционалисты", members:["Исламизм", "Франкизм", "Салазаризм", "Петенизм"]}
+  ];
   var PRESETS = {
     ideo: [
       {id:'full', label:'Расширенный', flag:null, test:function(n){ return true; }},
       {id:'simple', label:'Упрощённый', flag:null, set:setOf(SIMPLE_IDEO), test:function(n){ return !!this.set[n]; }}
-    ],
+    ].concat(IDEO_GROUPS.map(function(g){
+      var s = setOf(g.members);
+      return {id:g.id, label:g.label, flag:null, set:s, test:function(n){ return !!this.set[n]; }};
+    })),
     real: [
       {id:'all', label:'Все партии', flag:null, test:function(n){ return true; }},
       {id:'ru_now', label:'Россия', flag:'ru_now', test:function(n){ return !!RU_ALL_SET[n] && !RU_90_SET[n] && !RU_OLD_SET[n]; }},
